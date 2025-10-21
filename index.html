@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Task №8 - Геометрические фигуры</title>
+    <link rel="stylesheet" type="text/css" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Frontend Task №8</h1>
+            <div class="file-info">
+                <span>File | file:///C:/wwwroot/index.html</span>
+            </div>
+        </header>
+
+        <nav class="controls">
+            <div class="counter">
+                <span id="shapeCount">0</span>
+            </div>
+            <div class="shape-buttons">
+                <button id="squareBtn" class="shape-btn active">Квадрат</button>
+                <button id="triangleBtn" class="shape-btn">Треугольник</button>
+                <button id="circleBtn" class="shape-btn">Круг</button>
+            </div>
+            <div class="action-buttons">
+                <button id="addBtn" class="action-btn">Добавить фигуру</button>
+                <button id="clearBtn" class="action-btn">Очистить все</button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div id="shapesContainer" class="shapes-container"></div>
+        </main>
+
+        <div class="info-panel">
+            <p>• Выберите тип фигуры и нажмите "Добавить фигуру"</p>
+            <p>• Кликните на фигуру для выделения</p>
+            <p>• Двойной клик удаляет фигуру</p>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

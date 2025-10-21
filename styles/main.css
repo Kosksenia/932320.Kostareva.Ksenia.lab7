@@ -1,0 +1,254 @@
+/* CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основные стили */
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 30px rgba(0,0,0,0.2);
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+}
+
+.file-info {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    font-family: 'Courier New', monospace;
+}
+
+/* Controls */
+.controls {
+    background-color: #f8f9fa;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dee2e6;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.counter {
+    background: #34495e;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-width: 60px;
+    text-align: center;
+}
+
+.shape-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.shape-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #34495e;
+    background: white;
+    color: #34495e;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.shape-btn:hover {
+    background: #34495e;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.shape-btn.active {
+    background: #34495e;
+    color: white;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background: #e74c3c;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.action-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+#clearBtn {
+    background: #95a5a6;
+}
+
+#clearBtn:hover {
+    background: #7f8c8d;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.shapes-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    background: #ecf0f1;
+    border: 1px solid #bdc3c7;
+}
+
+/* Геометрические фигуры */
+.shape {
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.shape:hover {
+    transform: scale(1.05);
+}
+
+.shape.selected {
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.8);
+    z-index: 100;
+}
+
+/* Квадрат */
+.square {
+    background: #3498db;
+    border: 3px solid #2980b9;
+}
+
+/* Круг */
+.circle {
+    background: #e74c3c;
+    border: 3px solid #c0392b;
+    border-radius: 50%;
+}
+
+/* Треугольник */
+.triangle {
+    width: 0;
+    height: 0;
+    background: transparent !important;
+    border: none !important;
+}
+
+.triangle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 86.6px solid #2ecc71;
+}
+
+.triangle.selected::before {
+    border-bottom-color: #27ae60;
+    filter: drop-shadow(0 0 8px rgba(46, 204, 113, 0.8));
+}
+
+/* Info Panel */
+.info-panel {
+    background: #34495e;
+    color: white;
+    padding: 1rem 2rem;
+    border-top: 1px solid #2c3e50;
+}
+
+.info-panel p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .header {
+        padding: 1.5rem;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .shape-buttons,
+    .action-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .shapes-container {
+        height: 400px;
+    }
+    
+    .info-panel {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .shape-btn,
+    .action-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .shapes-container {
+        height: 300px;
+    }
+}
